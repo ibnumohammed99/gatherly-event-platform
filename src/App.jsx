@@ -1,9 +1,25 @@
+import { Routes, Route } from "react-router-dom";
+
+import PageLayout from "./components/layout/PageLayout";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import EventDetails from "./pages/EventDetails";
+import CreateEvent from "./pages/CreateEvent";
+import NotFound from "./pages/NotFound";
+
 function App() {
   return (
-    <main>
-      <h1>Gatherly</h1>
-      <p>Discover events. Create experiences. Bring people together.</p>
-    </main>
+    <Routes>
+      <Route element={<PageLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/events/:id" element={<EventDetails />} />
+        <Route path="/create-event" element={<CreateEvent />} />
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 
