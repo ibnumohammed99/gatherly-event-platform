@@ -1,20 +1,40 @@
-import { useMemo } from "react";
-import events from "../data/events";
+import { useEffect, useMemo, useState } from "react";
+import { getAllEvents } from "../services/eventService";
 
 function useEvents({
   searchTerm = "",
   category = "All",
   featuredOnly = false,
 } = {}) {
+  // Load events from the event service.
+  const [allEvents, setAllEvents] = useState(() => getAllEvents());
+
+  // Keep event data synchronized when events are created or updated.
+  useEffect(() => {
+    const refreshEvents = () => {
+      setAllEvents(getAllEvents());
+    };
+
+    window.addEventListener("gatherly-events-updated", refreshEvents);
+    window.addEventListener("storage", refreshEvents);
+
+    return () => {
+      window.removeEventListener("gatherly-events-updated", refreshEvents);
+      window.removeEventListener("storage", refreshEvents);
+    };
+  }, []);
+
+  // Generate categories dynamically.
   const categories = useMemo(
-    () => ["All", ...new Set(events.map((event) => event.category))],
-    [],
+    () => ["All", ...new Set(allEvents.map((event) => event.category))],
+    [allEvents],
   );
 
+  // Filter events.
   const filteredEvents = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
 
-    return events.filter((event) => {
+    return allEvents.filter((event) => {
       const matchesCategory = category === "All" || event.category === category;
 
       const matchesSearch = [
@@ -28,7 +48,7 @@ function useEvents({
 
       return matchesCategory && matchesSearch && matchesFeatured;
     });
-  }, [searchTerm, category, featuredOnly]);
+  }, [allEvents, searchTerm, category, featuredOnly]);
 
   return {
     events: filteredEvents,

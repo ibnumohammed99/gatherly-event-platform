@@ -1,0 +1,327 @@
+/* =========================================================
+   GATHERLY — CREATE EVENT
+   ========================================================= */
+
+.create-event-page {
+  min-height: 100vh;
+  padding: 48px 24px 80px;
+  background: var(--color-background);
+}
+
+.create-event-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* Back button */
+
+.create-event-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.create-event-back:hover {
+  color: var(--color-primary);
+}
+
+/* Header */
+
+.create-event-header {
+  margin-bottom: 36px;
+}
+
+.create-event-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.create-event-header h1 {
+  margin: 0 0 12px;
+  color: var(--color-text-primary);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.create-event-header p {
+  max-width: 580px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Form container */
+
+.create-event-form {
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form sections */
+
+.form-section {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.form-section-heading {
+  margin-bottom: 24px;
+}
+
+.form-section-heading h2 {
+  margin: 0 0 7px;
+  color: var(--color-text-primary);
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.form-section-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Form fields */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-field:last-child {
+  margin-bottom: 0;
+}
+
+.form-field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text-primary);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.form-field-hint {
+  color: var(--color-text-tertiary);
+  font-size: 0.78rem;
+}
+
+/* Date and time */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Validation */
+
+.form-error {
+  margin-bottom: 22px;
+  padding: 13px 15px;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Action buttons */
+
+.create-event-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.create-event-cancel,
+.create-event-submit {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Cancel */
+
+.create-event-cancel {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.create-event-cancel:hover {
+  background: var(--color-surface-secondary);
+}
+
+/* Publish Event */
+
+.create-event-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-width: 160px;
+  min-height: 46px;
+  padding: 0 22px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary);
+
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+
+  visibility: visible;
+  opacity: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.create-event-submit span {
+  display: inline-block;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  visibility: visible;
+  opacity: 1;
+}
+
+.create-event-submit svg {
+  flex-shrink: 0;
+  color: #ffffff !important;
+  stroke: #ffffff;
+}
+
+.create-event-submit:hover {
+  background: var(--color-primary-hover);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.create-event-submit:active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+
+.create-event-submit:focus-visible,
+.create-event-cancel:focus-visible,
+.create-event-back:focus-visible {
+  outline: 3px solid var(--color-primary-soft);
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .create-event-page {
+    padding: 28px 16px 56px;
+  }
+
+  .create-event-header {
+    margin-bottom: 26px;
+  }
+
+  .create-event-form {
+    padding: 22px 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .create-event-actions {
+    flex-direction: column-reverse;
+  }
+
+  .create-event-cancel,
+  .create-event-submit {
+    width: 100%;
+  }
+}

@@ -10,6 +10,7 @@ import "./styles/global.css";
 import "./styles/home.css";
 import "./styles/events.css";
 import "./styles/event-details.css";
+import "./styles/create-event.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

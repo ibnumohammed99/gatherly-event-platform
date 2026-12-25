@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -8,13 +9,36 @@ import {
   Sparkles,
   Ticket,
   Users,
+  Trash2,
 } from "lucide-react";
 
-import { getEventById } from "../services/eventService";
+import { getEventById, deleteEvent } from "../services/eventService";
 
 function EventDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [deleteError, setDeleteError] = useState("");
+
   const event = getEventById(id);
+
+  function handleDelete() {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${event.title}"? This action cannot be undone.`,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    const deleted = deleteEvent(id);
+
+    if (deleted) {
+      navigate("/", { replace: true });
+    } else {
+      setDeleteError("Unable to delete this event. Please try again.");
+    }
+  }
 
   if (!event) {
     return (
@@ -192,6 +216,31 @@ function EventDetails() {
           </div>
         </aside>
       </div>
+
+      {/* Event Management */}
+      {event.isUserCreated && (
+        <section className="event-management">
+          <div>
+            <h2>Manage Your Event</h2>
+            <p>You created this event. You can remove it from Gatherly here.</p>
+          </div>
+
+          {deleteError && (
+            <p className="form-error" role="alert">
+              {deleteError}
+            </p>
+          )}
+
+          <button
+            type="button"
+            className="event-delete-button"
+            onClick={handleDelete}
+          >
+            <Trash2 size={17} />
+            Delete Event
+          </button>
+        </section>
+      )}
     </section>
   );
 }
