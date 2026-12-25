@@ -11,6 +11,7 @@ import "./styles/home.css";
 import "./styles/events.css";
 import "./styles/event-details.css";
 import "./styles/create-event.css";
+import "./styles/about.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
