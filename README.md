@@ -1,5 +1,14 @@
 # Gatherly — Discover Events. Create Experiences.
 
+<p align="center">
+  <a href="https://gatherly-event-platform-nine.vercel.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Visit%20Gatherly-087f5b?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit Gatherly Live Demo" />
+  </a>
+  <a href="https://github.com/ibnumohammed99/gatherly-event-platform">
+    <img src="https://img.shields.io/badge/GitHub-Source%20Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository" />
+  </a>
+</p>
+
 A modern, responsive event discovery and management platform designed to bring people together through meaningful experiences.
 
 Gatherly allows users to explore events, search by keywords, filter by category, view event details, and create and manage their own events through a clean and intuitive interface.
@@ -48,7 +57,7 @@ Built with React and Vite, Gatherly focuses on usability, responsive design, and
 - Select from predefined event categories.
 - Create custom categories when selecting "Other".
 - Delete events created by the user.
-- Persist event data using browser localStorage.
+- Persist event data using browser `localStorage`.
 
 ### User Interface
 
@@ -78,7 +87,7 @@ Built with React and Vite, Gatherly focuses on usability, responsive design, and
 | React Router 7          | Client-side routing                             |
 | Lucide React            | Icons                                           |
 | CSS3                    | Styling, layouts, responsive design, and themes |
-| Browser localStorage    | Client-side event persistence                   |
+| Browser `localStorage`  | Client-side event persistence                   |
 | JavaScript (ES Modules) | Application logic                               |
 
 ---
@@ -87,8 +96,6 @@ Built with React and Vite, Gatherly focuses on usability, responsive design, and
 
 ```text
 gatherly-event-platform/
-│
-├── public/
 │
 ├── screenshots/
 │   ├── home-light.png
@@ -153,9 +160,9 @@ Follow these instructions to run Gatherly locally.
 
 Make sure you have installed:
 
-- Node.js
+- [Node.js](https://nodejs.org/)
 - npm
-- Git
+- [Git](https://git-scm.com/)
 
 ### 1. Clone the repository
 
