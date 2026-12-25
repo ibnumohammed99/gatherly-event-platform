@@ -14,6 +14,8 @@ function Footer() {
 
         <span className="footer-copyright">
           © {new Date().getFullYear()} Gatherly. All rights reserved.
+          <span aria-hidden="true"> · </span>
+          Built by <strong>Miftahudin Mohammed</strong>
         </span>
       </div>
     </footer>

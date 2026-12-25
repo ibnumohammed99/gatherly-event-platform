@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDown,
   ArrowUpRight,
   CalendarDays,
   Compass,
   MapPin,
   Search,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -30,10 +28,7 @@ function Home() {
       <section className="home-hero">
         <div className="container hero-container">
           <div className="hero-content">
-            <span className="hero-eyebrow">
-              <Sparkles size={15} />
-              DISCOVER YOUR NEXT EXPERIENCE
-            </span>
+            <span className="hero-eyebrow">DISCOVER YOUR NEXT EXPERIENCE</span>
 
             <h1>
               Discover events.
@@ -125,6 +120,7 @@ function Home() {
               onChange={(event) => setSearchTerm(event.target.value)}
               aria-label="Search events"
             />
+
             {searchTerm && (
               <button
                 type="button"

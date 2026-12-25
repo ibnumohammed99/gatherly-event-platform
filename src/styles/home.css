@@ -9,7 +9,7 @@
 /* HERO */
 
 .home-hero {
-  padding: 100px 0 110px;
+  padding: 64px 0 85px;
   background:
     radial-gradient(
       ellipse at 80% 45%,
@@ -234,6 +234,7 @@
 }
 
 /* DISCOVER INTRO */
+
 .discover-intro {
   padding: 76px 0 90px;
   border-top: 1px solid var(--color-border);
@@ -259,7 +260,7 @@
 
 @media (max-width: 900px) {
   .home-hero {
-    padding: 75px 0;
+    padding: 55px 0 65px;
   }
 
   .hero-container {
@@ -278,7 +279,7 @@
 
 @media (max-width: 520px) {
   .home-hero {
-    padding: 60px 0;
+    padding: 42px 0 50px;
   }
 
   .hero-content h1 {
